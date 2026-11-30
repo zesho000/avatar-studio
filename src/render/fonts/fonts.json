@@ -1,0 +1,12 @@
+{
+  "_readme": "Caption font names → files in this folder (all SIL Open Font License 1.1, licence texts in OFL-*.txt). Names are matched without case, spaces or dashes. Add a font: drop the .ttf here with its licence and add a line.",
+  "Anton": "Anton-Regular.ttf",
+  "Montserrat": "Montserrat-ExtraBold.ttf",
+  "Montserrat ExtraBold": "Montserrat-ExtraBold.ttf",
+  "Montserrat Black": "Montserrat-Black.ttf",
+  "Bebas Neue": "BebasNeue-Regular.ttf",
+  "Bebas": "BebasNeue-Regular.ttf",
+  "Oswald": "Oswald-Bold.ttf",
+  "Poppins": "Poppins-ExtraBold.ttf",
+  "Inter": "Inter-Black.ttf"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "heygen-tool",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Avatar Studio: turn a script or voiceover into an avatar video with pictures, stock clips and captions, using the user's own HeyGen, Google accounts and keys.",
+  "main": "src/index.js",
+  "bin": {
+    "heygen-tool": "heygen.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "login": "node heygen.js login",
+    "status": "node heygen.js status"
+  },
+  "license": "MIT"
+}

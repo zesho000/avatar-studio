@@ -1,0 +1,52 @@
+/* heygen-tool screen: design tokens.
+   The look follows the owner's ArzKar app (light "Sand" palette, Nov 2026): warm sand page, a slightly darker rail,
+   white-ish cards with hairlines, one terracotta accent. Change colours here, nowhere else. */
+
+/* Nunito Sans (SIL Open Font License, fonts/OFL.txt). Only downloaded where Avenir Next is missing (Windows, Linux). */
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("fonts/NunitoSans.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* palette */
+  --bg: #F7EFE4;            /* page */
+  --rail: #EFE3D2;          /* left menu */
+  --rail-warm: rgba(192, 85, 46, .08);
+  --ink: #2B211A;           /* main text */
+  --sub: #7A6A5C;           /* secondary text */
+  --line: #E6DACB;          /* hairlines */
+  --card: #FDFAF6;          /* cards */
+  --accent: #C0552E;        /* the one accent: fills (button, switch, slider) */
+  --accent-hover: #B24C27;
+  --accent-press: #A5421F;
+  --accent-text: #B34D28;   /* accent used as text: a touch darker so small text stays readable */
+  --accent-soft: rgba(192, 85, 46, .11);
+  --focus: rgba(192, 85, 46, .55);
+  --hover: rgba(43, 33, 26, .05);
+  --selected: rgba(43, 33, 26, .07);
+  --track: rgba(43, 33, 26, .13);
+  --input: #FFFFFF;
+  --input-line: rgba(43, 33, 26, .24);
+  --placeholder: #9A8B7E;
+  --toggle-off: #C6B8AB;
+  --ok: #3F8F5A;
+  --wait: #C98A1E;
+
+  /* type: Avenir Next on Mac (as ArzKar), Nunito Sans elsewhere */
+  --font: "Avenir Next", "Nunito Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* layout */
+  --rail-w: 224px;
+  --col: 680px;             /* width of the content column */
+  --r-card: 12px;
+  --r-ctl: 8px;
+  --row-h: 56px;
+  --pad-card: 18px;
+  --t-fast: .15s;
+}

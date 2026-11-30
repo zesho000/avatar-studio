@@ -1,0 +1,4 @@
+# Free local speech-to-text with word times, used by src/voice/whisper.py.
+# Install once:  python3 -m venv .venv  &&  .venv/bin/pip install -r src/voice/requirements.txt
+# (Windows:      py -3 -m venv .venv    &&  .venv\Scripts\pip install -r src\voice\requirements.txt)
+faster-whisper>=1.0.3

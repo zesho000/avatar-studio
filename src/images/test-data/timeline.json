@@ -1,0 +1,234 @@
+[
+ {
+  "i": 0,
+  "kind": "avatar",
+  "start": 0.24,
+  "end": 5.58,
+  "dur": 5.34,
+  "text": "The door closed with a sound I will never forget. I stood frozen on the wooden floor,",
+  "file": ""
+ },
+ {
+  "i": 1,
+  "kind": "image",
+  "start": 5.58,
+  "end": 10.9,
+  "dur": 5.32,
+  "text": "my new husband just inches away. I was forced into an Amish marriage at sixteen,",
+  "file": "",
+  "prompt": "cinematic, photorealistic documentary still, 16:9 landscape: my new husband just inches away. I was forced into an Amish marriage at sixteen,, no text",
+  "mode": "normal"
+ },
+ {
+  "i": 2,
+  "kind": "stock",
+  "start": 10.9,
+  "end": 13.96,
+  "dur": 3.06,
+  "text": "and what happened on my wedding night still follows me.",
+  "file": "",
+  "q": "amish farmhouse at night lantern"
+ },
+ {
+  "i": 3,
+  "kind": "image",
+  "start": 13.96,
+  "end": 19.39,
+  "dur": 5.43,
+  "text": "I didn’t know it yet, but that night would plant a cold seed in my chest that grows even now,",
+  "file": "",
+  "prompt": "cinematic, photorealistic documentary still, 16:9 landscape: I didn’t know it yet, but that night would plant a cold seed in my chest that grows even now,, no text",
+  "mode": "normal"
+ },
+ {
+  "i": 4,
+  "kind": "stock",
+  "start": 19.39,
+  "end": 22.78,
+  "dur": 3.39,
+  "text": "thirty years later. The morning of my wedding,",
+  "file": "stock/stk_00019_00022.mp4",
+  "q": "amish farm rainy morning"
+ },
+ {
+  "i": 5,
+  "kind": "avatar",
+  "start": 22.78,
+  "end": 27.56,
+  "dur": 4.78,
+  "text": "I woke to the smell of rain-soaked earth. My little sister Leah was already up,",
+  "file": ""
+ },
+ {
+  "i": 6,
+  "kind": "stock",
+  "start": 27.56,
+  "end": 30.5,
+  "dur": 2.94,
+  "text": "her eyes wide as she watched me from her cot.",
+  "file": "stock/stk_00027_00030.mp4",
+  "q": "old farmhouse bedroom window morning light"
+ },
+ {
+  "i": 7,
+  "kind": "image",
+  "start": 30.5,
+  "end": 35.94,
+  "dur": 5.44,
+  "text": "\"You’re getting married today,\" she whispered, as if saying it too loud would make it real.",
+  "file": "",
+  "prompt": "cinematic, photorealistic documentary still, 16:9 landscape: \"You’re getting married today,\" she whispered, as if saying it too loud would make it real., no text",
+  "mode": "normal"
+ },
+ {
+  "i": 8,
+  "kind": "stock",
+  "start": 35.94,
+  "end": 42.74,
+  "dur": 6.8,
+  "text": "I nodded. My throat was too tight for words. The straps of my nightgown felt heavy on my shoulders.",
+  "file": "stock/stk_00035_00042.mp4",
+  "q": "amish woman plain dress walking farm"
+ },
+ {
+  "i": 9,
+  "kind": "avatar",
+  "start": 42.74,
+  "end": 48,
+  "dur": 5.26,
+  "text": "I could hear Mam downstairs, clattering pots, her silence louder than any prayer.",
+  "file": ""
+ },
+ {
+  "i": 10,
+  "kind": "image",
+  "start": 48,
+  "end": 52.28,
+  "dur": 4.28,
+  "text": "I didn’t know it yet, but Mam had begged Dade to stop this.",
+  "file": "",
+  "prompt": "cinematic, photorealistic documentary still, 16:9 landscape: I didn’t know it yet, but Mam had begged Dade to stop this., no text",
+  "mode": "normal"
+ },
+ {
+  "i": 11,
+  "kind": "image",
+  "start": 52.28,
+  "end": 58.74,
+  "dur": 6.46,
+  "text": "I would learn that later. My name is Miriam. I was the middle child of Eli and Rebecca Fisher.",
+  "file": "",
+  "prompt": "cinematic, photorealistic documentary still, 16:9 landscape: I would learn that later. My name is Miriam. I was the middle child of Eli and Rebecca Fisher., no text",
+  "mode": "normal"
+ },
+ {
+  "i": 12,
+  "kind": "avatar",
+  "start": 58.74,
+  "end": 64.3,
+  "dur": 5.55,
+  "text": "We lived on a small dairy farm in Lancaster County. Our life was simple—hard work,",
+  "file": ""
+ },
+ {
+  "i": 13,
+  "kind": "stock",
+  "start": 64.3,
+  "end": 70.98,
+  "dur": 6.69,
+  "text": "plain clothes, and silence. So much silence. I liked the quiet until it swallowed me whole.",
+  "file": "stock/stk_00064_00070.mp4",
+  "q": "amish clothesline plain dresses"
+ },
+ {
+  "i": 14,
+  "kind": "image",
+  "start": 70.98,
+  "end": 75.85,
+  "dur": 4.87,
+  "text": "I pulled on my dress that morning, a new blue one Mam had sewn for the ceremony.",
+  "file": "",
+  "prompt": "cinematic, photorealistic documentary still, 16:9 landscape: I pulled on my dress that morning, a new blue one Mam had sewn for the ceremony., no text",
+  "mode": "normal"
+ },
+ {
+  "i": 15,
+  "kind": "avatar",
+  "start": 75.85,
+  "end": 81.06,
+  "dur": 5.21,
+  "text": "The fabric was stiff and scratchy. I caught my reflection in the window’s dark glass,",
+  "file": ""
+ },
+ {
+  "i": 16,
+  "kind": "stock",
+  "start": 81.06,
+  "end": 86.61,
+  "dur": 5.55,
+  "text": "a thin girl with pale hair and eyes that looked too old. I was only sixteen,",
+  "file": "stock/stk_00081_00086.mp4",
+  "q": "amish girls walking country road"
+ },
+ {
+  "i": 17,
+  "kind": "image",
+  "start": 86.61,
+  "end": 93.43,
+  "dur": 6.82,
+  "text": "just two months past my birthday, and I was about to become a wife to a man I’d spoken to only three times.",
+  "file": "",
+  "prompt": "cinematic, photorealistic documentary still, 16:9 landscape: just two months past my birthday, and I was about to become a wife to a man I’d spoken to only three, no text",
+  "mode": "normal"
+ },
+ {
+  "i": 18,
+  "kind": "avatar",
+  "start": 93.43,
+  "end": 98.48,
+  "dur": 5.05,
+  "text": "Dade had told me about the arrangement six weeks before. He didn’t ask.",
+  "file": ""
+ },
+ {
+  "i": 19,
+  "kind": "stock",
+  "start": 98.48,
+  "end": 104.4,
+  "dur": 5.92,
+  "text": "He just stated it, the way he stated the cows needed milking. \"Samuel Lapp will be your husband.",
+  "file": "stock/stk_00098_00104.mp4",
+  "q": "amish farmer milking cows barn"
+ },
+ {
+  "i": 20,
+  "kind": "image",
+  "start": 104.4,
+  "end": 108.76,
+  "dur": 4.36,
+  "text": "It is decided.\" I had looked to Mam then, hoping for a word,",
+  "file": "",
+  "prompt": "cinematic, photorealistic documentary still, 16:9 landscape: It is decided.\" I had looked to Mam then, hoping for a word,, no text",
+  "mode": "normal"
+ },
+ {
+  "i": 21,
+  "kind": "avatar",
+  "start": 108.76,
+  "end": 113.78,
+  "dur": 5.02,
+  "text": "a look. But she just stared at the floor, her knuckles white on the butter churn.",
+  "file": ""
+ },
+ {
+  "i": 22,
+  "kind": "image",
+  "start": 113.78,
+  "end": 117.68,
+  "dur": 3.9,
+  "text": "I didn’t know it yet, but her silence was a scream I couldn’t hear.",
+  "file": "",
+  "prompt": "cinematic, photorealistic documentary still, 16:9 landscape: I didn’t know it yet, but her silence was a scream I couldn’t hear., no text",
+  "mode": "normal"
+ }
+]

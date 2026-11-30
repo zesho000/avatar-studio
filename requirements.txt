@@ -1,0 +1,6 @@
+# Python packages for Avatar Studio. Install once, into the tool's own .venv folder:
+#   Mac / Linux:  python3 -m venv .venv   then   .venv/bin/pip install -r requirements.txt
+#   Windows:      py -3 -m venv .venv     then   .venv\Scripts\pip install -r requirements.txt
+-r src/voice/requirements.txt
+# draws the captions on the video (src/render)
+Pillow>=10

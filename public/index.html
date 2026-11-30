@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar Studio</title>
+<meta name="description" content="Make an avatar video from your script or recording, with images, stock data and captions, using your own HeyGen and Gmail accounts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="nav">
+    <div class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Avatar Studio</span></div>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="#new" data-page="new" class="is-on">New video</a>
+      <a href="#videos" data-page="videos">Videos</a>
+      <a href="#insights" data-page="insights">Insights</a>
+      <a href="#accounts" data-page="accounts">Accounts</a>
+      <a href="#keys" data-page="keys">API keys</a>
+      <a href="#settings" data-page="settings">Settings</a>
+    </nav>
+    <a class="nav__live" id="nav-live" href="#videos" hidden></a>
+    <p class="nav__foot" id="nav-status" role="status">Checking HeyGen…</p>
+  </aside>
+
+  <main class="main">
+    <noscript><p class="msg">This screen needs JavaScript turned on.</p></noscript>
+
+    <!-- ================= NEW VIDEO ================= -->
+    <section class="page" id="page-new">
+      <header class="head">
+        <h1>New video</h1>
+        <p class="head__sub">Your script or recording, spoken by your avatar, with images and clips around it.</p>
+      </header>
+
+      <div class="new">
+        <form class="form" id="job" novalidate>
+          <section class="sec" id="ref-sec">
+            <h2 class="sec__title">Follow a channel <span class="hint">optional</span></h2>
+            <div class="pick"><input class="field" id="ref-url" placeholder="A YouTube channel, a playlist, or 1-3 video links (comma between them)" spellcheck="false" autocomplete="off"><button type="button" class="btn btn--ghost" id="ref-go">Study channel</button></div>
+            <label class="tog"><input type="checkbox" id="ref-full" autocomplete="off" checked><span class="tog__t">Watch the whole videos (slower, more exact)</span></label>
+            <select class="field" id="ref-pick" autocomplete="off" hidden><option value="">Or pick a channel you studied before</option></select>
+            <p class="hint" id="ref-line">The video follows that channel: its image pace, mix and layout are measured free on this computer. Its image style and captions are described by Gemini when it can (free). If it cannot, you choose: the measured parts alone (free), or one paid call under 1 cent. It takes 1 to 6 minutes.</p>
+            <div class="row-inline" id="ref-ask" hidden><button type="button" class="btn btn--ghost" id="ref-free">Use what was measured (free)</button><button type="button" class="btn btn--ghost" id="ref-paid">Describe the look too</button></div>
+          </section>
+          <section class="sec">
+            <h2 class="sec__title"><span class="sec__no">1</span>Avatar</h2>
+            <div class="row2">
+              <label class="lab">Avatar<span class="pick"><select class="field" id="avatar"><option>Loading…</option></select><button type="button" class="btn btn--ghost" id="avatar-refresh">Refresh</button></span></label>
+              <label class="lab">Video shape, asked first<select class="field" id="shape"><option value="1920x1080">Wide 16:9 (1920 x 1080)</option><option value="1080x1920">Tall 9:16 (1080 x 1920)</option><option value="1080x1080">Square 1:1 (1080 x 1080)</option></select></label>
+            </div>
+            <div class="row2">
+              <label class="lab">Engine<select class="field" id="engine"><option value="heygen-browser">HeyGen, in your browser</option><option disabled>API engines (Synthesia, DreamFace): later</option></select></label>
+              <label class="lab">HeyGen mode<select class="field" id="heygen-mode"><option value="lipsync">Lip sync</option><option value="turbo">Turbo</option><option value="pro">Pro</option></select></label>
+            </div>
+            <div class="line"><label class="btn btn--ghost" for="avatar-photo">New avatar from a photo<input type="file" id="avatar-photo" accept="image/png,image/jpeg,image/webp" class="sr"></label><span class="hint">About 1 HeyGen credit per 10 seconds of avatar</span></div>
+            <div id="new-avatar" hidden>
+              <div class="row2">
+                <label class="lab">Avatar name<input class="field" id="new-avatar-name" maxlength="40" autocomplete="off" placeholder="For example: AI"></label>
+              </div>
+              <div class="row-inline"><button type="button" class="btn btn--ghost" id="new-avatar-go">Create avatar</button><button type="button" class="link" id="new-avatar-cancel">Cancel</button><span class="hint" id="new-avatar-file"></span></div>
+            </div>
+            <p class="msg" id="avatar-msg" aria-live="polite"></p>
+          </section>
+
+          <section class="sec">
+            <h2 class="sec__title"><span class="sec__no">2</span>Script or recording</h2>
+            <div class="seg" role="radiogroup" aria-label="Start from" data-name="mode">
+              <button type="button" class="seg__b is-on" data-value="script">Write a script</button>
+              <button type="button" class="seg__b" data-value="recording">Upload a voiceover</button>
+            </div>
+            <div class="mode mode--script">
+              <textarea class="field area" id="script" rows="7" aria-label="Script" aria-describedby="script-help" placeholder="Paste or write the script here"></textarea>
+              <p class="hint" id="script-help">0 words so far</p>
+            </div>
+            <div class="mode mode--recording" hidden>
+              <label class="drop" id="drop"><input type="file" id="recording" accept=".mp3,.wav,.m4a,audio/mpeg,audio/wav,audio/mp4" class="sr"><span class="drop__t">Drop an audio file, or click to choose</span><span class="hint">Your own voice, or a voiceover made anywhere (MP3, WAV, M4A). The SRT is made for free.</span></label>
+              <div class="file" id="rec-file" hidden><span id="rec-name"></span><audio id="rec-audio" controls preload="metadata"></audio></div>
+              <p class="msg" id="rec-msg" aria-live="polite"></p>
+              <label class="lab">Script, optional<textarea class="field area area--sm" id="rec-script" rows="3" placeholder="Paste it so the captions use its exact words"></textarea></label>
+            </div>
+          </section>
+
+          <section class="sec mode--script">
+            <h2 class="sec__title"><span class="sec__no">3</span>Voice</h2>
+            <div class="seg" role="radiogroup" aria-label="Voice" data-name="voice">
+              <button type="button" class="seg__b is-on" data-value="heygen">HeyGen voice</button>
+              <button type="button" class="seg__b" data-value="ai33">ai33</button>
+              <button type="button" class="seg__b" data-value="elevenlabs">ElevenLabs</button>
+            </div>
+            <div class="row2">
+              <label class="lab voice-heygen">Voice<select class="field" id="voice-heygen"><option value="">The avatar's own voice</option></select></label>
+              <label class="lab voice-id" hidden>Voice ID<input class="field" id="voice-id" autocomplete="off" spellcheck="false" placeholder="Empty = Sarah (female)"></label>
+              <label class="lab">Speed<select class="field" id="speed"><option value="1">Normal</option><option value="1.1">Slightly faster</option><option value="0.9">Slower</option></select></label>
+            </div>
+            <p class="cost" id="voice-cost">Included in your HeyGen credits</p>
+            <p class="hint">Paid when you press Make video. The voice is not matched to the avatar, so choose a male voice for a male avatar.</p>
+          </section>
+
+          <section class="sec">
+            <h2 class="sec__title"><span class="sec__no">4</span>Mix</h2>
+            <div class="presets" role="group" aria-label="Quick mixes">
+              <button type="button" class="chip chip--btn" data-preset="60,20,20">Mostly avatar</button>
+              <button type="button" class="chip chip--btn is-on" data-preset="30,40,30">Balanced</button>
+              <button type="button" class="chip chip--btn" data-preset="0,50,50">No avatar</button>
+            </div>
+            <div class="mixbar" aria-hidden="true"><span class="mixbar__a" style="flex:30"></span><span class="mixbar__i" style="flex:40"></span><span class="mixbar__s" style="flex:30"></span></div>
+            <div class="mix">
+              <label class="mix__r"><span class="mix__k"><i class="sw sw--a"></i>Avatar</span><input type="range" min="0" max="100" value="30" data-mix="avatar"><output>30%</output></label>
+              <label class="mix__r"><span class="mix__k"><i class="sw sw--i"></i>Images</span><input type="range" min="0" max="100" value="40" data-mix="images"><output>40%</output></label>
+              <label class="mix__r"><span class="mix__k"><i class="sw sw--s"></i>Stock data</span><input type="range" min="0" max="100" value="30" data-mix="stock"><output>30%</output></label>
+            </div>
+            <p class="hint">The three always add up to 100. The video opens on the avatar.</p>
+          </section>
+
+          <section class="sec">
+            <h2 class="sec__title"><span class="sec__no">5</span>Images</h2>
+            <div class="row2">
+              <label class="lab">A new image every<select class="field" id="img-mode"><option value="single">Scene (one image each)</option><option value="4">About 4 seconds</option><option value="5">About 5 seconds</option><option value="3">About 3 seconds (faster)</option><option value="custom">My own number of seconds</option></select></label>
+              <label class="lab" id="img-secs-lab" hidden>Seconds per image<input class="field field--num" id="img-secs" type="number" min="1" max="30" step="0.5" value="4"></label>
+              <label class="lab">Image style<input class="field" id="img-style" placeholder="For example: cinematic photo, warm light"></label>
+            </div>
+            <div class="line"><label class="btn btn--ghost" for="char-photo">Character photo<input type="file" id="char-photo" accept="image/png,image/jpeg,image/webp" class="sr"></label><span class="hint" id="char-line">Optional. One photo, and every image shows that same person.</span><button type="button" class="link" id="char-remove" hidden>Remove</button></div>
+            <p class="msg" id="char-msg" aria-live="polite"></p>
+            <div class="lab">Prompts written by<p class="plan-line"><span id="plan-line">Checking…</span><a class="link" href="#keys" id="plan-change">Change</a></p></div>
+            <p class="hint" id="img-quota">Free: images are made in Gemini with your own Gmail accounts (see Accounts).</p>
+          </section>
+
+          <section class="sec">
+            <h2 class="sec__title"><span class="sec__no">6</span>Stock data</h2>
+            <div class="chips" role="group" aria-label="Stock sources">
+              <span class="chips__k">Sources</span>
+              <label class="chip"><input type="checkbox" name="src" value="envato">Envato</label>
+              <label class="chip"><input type="checkbox" name="src" value="youtube">YouTube</label>
+              <label class="chip"><input type="checkbox" name="src" value="dailymotion">Dailymotion</label>
+              <label class="chip"><input type="checkbox" name="src" value="apify">Apify</label>
+              <label class="chip"><input type="checkbox" name="src" value="pexels" checked>Pexels</label>
+              <label class="chip"><input type="checkbox" name="src" value="pixabay" checked>Pixabay</label>
+            </div>
+            <p class="hint">Searched in this order: your own clips, Envato, YouTube and Dailymotion, then (paid, only when you tick them) Web search and Apify, and last Pexels and Pixabay for what is still missing. Envato uses your own Envato account, in the background (it starts ticked when you are signed in). YouTube and Dailymotion clips can bring copyright claims. Apify and Web search are paid and stop at their budget.</p>
+            <div class="toggles">
+              <label class="tog"><input type="checkbox" id="stock-proxies" checked><span class="tog__t">Use my proxies, and switch when a source limits me</span></label>
+              <label class="tog"><input type="checkbox" id="stock-verify"><span class="tog__t">Also check my Envato, Pexels and Pixabay clips with AI, and use a clean picture when one does not fit (free with Gemini)</span></label>
+              <p class="hint" id="stock-verify-hint">YouTube and Dailymotion clips (and any web-search or Apify clips) are always checked for free, whether this is on or not: the AI drops a clip with a watermark, a logo or channel bug, a news banner or ticker, a burned-in caption, or one that is off-topic, and uses a clean picture instead. Turn this on to run the same check on your Envato, Pexels and Pixabay clips too.</p>
+              <label class="tog" id="stock-verify-paid-row" hidden><input type="checkbox" id="stock-verify-paid"><span class="tog__t">When the free checks run out, use my OpenLux or OpenRouter key (about 0.05 cent a clip)</span></label>
+              <label class="tog"><input type="checkbox" id="stock-serper"><span class="tog__t">Web search too (paid after the free searches, your Serper key)</span></label>
+              <label class="tog"><input type="checkbox" id="stock-ego"><span class="tog__t">Search YouTube and Dailymotion through ego lite</span></label>
+            </div>
+            <p class="hint" id="stock-ego-hint" hidden>ego lite is not installed on this computer, so the usual search is used. See the Accounts page.</p>
+            <div class="line"><span class="hint" id="my-clips-line">My clips: your own clips (for example Envato downloads), used first.</span><span class="line__act"><button type="button" class="btn btn--ghost" id="my-clips-choose">Choose folder</button><button type="button" class="btn btn--ghost" id="my-clips-open">Open folder</button><button type="button" class="btn btn--ghost" id="my-clips-index" hidden>Index now</button></span></div>
+            <div class="row-inline" id="my-clips-path-row" hidden><input class="field" id="my-clips-path" aria-label="Folder path" placeholder="Paste the full path of the folder with your clips" spellcheck="false" autocomplete="off"><button type="button" class="btn btn--ghost" id="my-clips-path-go">Use this folder</button></div>
+            <p class="msg" id="my-clips-msg" aria-live="polite"></p>
+            <div class="row-inline" id="stock-extra" hidden><label class="lab lab--inline">Budget per video (US $)<input class="field field--num" id="stock-budget" type="number" min="0.05" max="20" step="0.05" value="0.50"></label></div>
+            <p class="hint" id="stock-extra-hint" hidden>Uses your own Apify key (API keys page) and stops at this budget.</p>
+          </section>
+
+          <section class="sec">
+            <h2 class="sec__title"><span class="sec__no">7</span>Layout</h2>
+            <div class="lay" role="radiogroup" aria-label="Avatar position">
+              <button type="button" class="lay__b is-on" data-lay="full"><span class="lay__pic lay__pic--full"></span>Full</button>
+              <button type="button" class="lay__b" data-lay="corner"><span class="lay__pic lay__pic--corner"></span>Corner</button>
+              <button type="button" class="lay__b" data-lay="side"><span class="lay__pic lay__pic--side"></span>Side</button>
+              <button type="button" class="lay__b" data-lay="circle"><span class="lay__pic lay__pic--circle"></span>Circle</button>
+              <button type="button" class="lay__b" data-lay="mixed"><span class="lay__pic lay__pic--mixed"></span>Full + side</button>
+              <button type="button" class="lay__b" data-lay="mix"><span class="lay__pic lay__pic--mix" aria-hidden="true"></span>Mix</button>
+            </div>
+            <p class="hint" id="mix-hint" hidden>Mix: full, circle, side (right), square box, full + side, wide box (16:9), side (left), circle, corner box, then again. The avatar changes place and shape from part to part.</p>
+            <details class="more">
+              <summary>More layout settings</summary>
+              <div class="row3">
+                <label class="lab">Corner<select class="field" id="lay-corner"><option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option><option value="top-right">Top right</option><option value="top-left">Top left</option></select><span class="hint" id="corner-note" hidden>Not used in Mix.</span></label>
+                <label class="lab">Avatar size<select class="field" id="lay-size"><option value="medium">Medium</option><option value="small">Small</option><option value="large">Large</option></select></label>
+                <label class="lab">Side<select class="field" id="lay-side"><option value="right">Avatar on the right</option><option value="left">Avatar on the left</option></select><span class="hint" id="side-note" hidden>Not used in Mix.</span></label>
+              </div>
+              <label class="lab">Image motion<select class="field" id="motion"><option value="1">Gentle zoom and pan</option><option value="2">Stronger</option><option value="0">Still</option></select></label>
+              <div class="toggles">
+                <label class="tog"><input type="checkbox" id="lay-bg" checked><span class="tog__t">Remove the avatar's plain background (best with a green background in HeyGen)</span></label>
+                <label class="tog"><input type="checkbox" id="lay-border" checked><span class="tog__t">White frame around the corner box and the circle</span></label>
+              </div>
+            </details>
+          </section>
+
+          <section class="sec">
+            <h2 class="sec__title"><span class="sec__no">8</span>Captions</h2>
+            <div class="row3">
+              <label class="lab">Font<select class="field" id="cap-font"><option>Anton</option><option>Montserrat</option><option>Montserrat Black</option><option>Bebas Neue</option><option>Oswald</option><option>Poppins</option><option>Inter</option></select></label>
+              <label class="lab">Position<select class="field" id="cap-pos"><option value="bottom">Bottom</option><option value="middle">Middle</option><option value="top">Top</option></select></label>
+              <label class="lab">Style<select class="field" id="cap-style"><option value="word">Word by word</option><option value="line">Full line</option></select></label>
+            </div>
+            <div class="row3">
+              <label class="lab">Size<select class="field" id="cap-size"><option value="64">Medium</option><option value="52">Small</option><option value="80">Large</option></select></label>
+            </div>
+            <div class="colors" role="group" aria-label="Caption colours">
+              <span class="chips__k">Text</span>
+              <button type="button" class="col is-on" style="--c:#FFFFFF" data-c="#FFFFFF" aria-label="White text"></button>
+              <button type="button" class="col" style="--c:#FFE14D" data-c="#FFE14D" aria-label="Yellow text"></button>
+              <label class="col col--pick" title="Any colour"><input type="color" id="cap-color" value="#FFFFFF" aria-label="Pick any text colour"></label>
+              <span class="chips__k chips__k--gap">Highlight</span>
+              <button type="button" class="col col--hl col--none" data-c="none" aria-label="No highlight, one colour only" title="No highlight"></button>
+              <button type="button" class="col col--hl is-on" style="--c:#F7A600" data-c="#F7A600" aria-label="Orange highlight"></button>
+              <button type="button" class="col col--hl" style="--c:#36D399" data-c="#36D399" aria-label="Green highlight"></button>
+              <label class="col col--hl col--pick" title="Any colour"><input type="color" id="cap-hl" value="#F7A600" aria-label="Pick any highlight colour"></label>
+              <label class="tog tog--inline"><input type="checkbox" id="cap-on" checked><span class="tog__t">Captions on</span></label>
+            </div>
+            <details class="more">
+              <summary>More caption settings</summary>
+              <div class="toggles">
+                <label class="tog"><input type="checkbox" id="cap-upper"><span class="tog__t">All capitals</span></label>
+                <label class="tog"><input type="checkbox" id="cap-outline" checked><span class="tog__t">Thin outline</span></label>
+                <label class="tog"><input type="checkbox" id="cap-shadow" checked><span class="tog__t">Soft shadow</span></label>
+              </div>
+            </details>
+          </section>
+        </form>
+
+        <aside class="side" aria-label="This video">
+          <div class="preview" id="preview" data-lay="full" data-shape="16:9">
+            <div class="preview__bg"></div>
+            <div class="preview__av"><span>Avatar</span></div>
+            <div class="preview__sheet" aria-hidden="true"></div>
+            <p class="preview__cap" id="cap" data-pos="bottom">and for the <b>first</b> time</p>
+          </div>
+          <dl class="sum">
+            <div><dt>Length</dt><dd id="s-len">add a script</dd></div>
+            <div><dt>Avatar</dt><dd id="s-av">-</dd></div>
+            <div><dt>Images</dt><dd id="s-img">-</dd></div>
+            <div><dt>Stock data</dt><dd id="s-stk">-</dd></div>
+            <div><dt>HeyGen</dt><dd id="s-hg">-</dd></div>
+            <div><dt>Voice</dt><dd id="s-voice">-</dd></div>
+            <div><dt>Prompts</dt><dd id="s-plan">-</dd></div>
+            <div><dt>Saved to</dt><dd id="s-out">Videos list</dd></div>
+          </dl>
+          <button type="button" class="btn btn--main btn--wide" id="make">Make video</button>
+          <p class="msg" id="make-msg" aria-live="polite">This makes the whole video in one go, paid steps included (costs above).</p>
+          <div class="confirm" id="make-confirm" hidden>
+            <p id="confirm-text"></p>
+            <div class="row-inline"><button type="button" class="btn btn--main" id="confirm-go">Go ahead</button><button type="button" class="link" id="confirm-no">Not now</button></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= VIDEOS ================= -->
+    <section class="page" id="page-videos" hidden>
+      <header class="head"><h1>Videos</h1><p class="head__sub">Every video you make, from first step to finished file.</p></header>
+      <div class="list" id="jobs" aria-live="polite"></div>
+      <p class="msg" id="jobs-msg" aria-live="polite"></p>
+      <h2 class="list-head">Finished videos</h2>
+      <div class="line" id="videos-where" hidden><span id="videos-folder"></span><span class="line__act"><button type="button" class="btn btn--ghost" id="videos-open">Show folder</button><a class="link" href="#settings">Choose my own folder</a></span></div>
+      <div class="list" id="videos" aria-live="polite"><p class="msg">Loading your videos…</p></div>
+      <p class="hint hint--foot">Every video is a file on this computer. Download makes one more copy of it. Move to folder takes the video out of this list and into your own folder, and deletes its working files (images, clips, voice) to free space. Stock videos come from Pexels and Pixabay; each finished video has a credits file in its folder.</p>
+    </section>
+
+    <!-- ================= INSIGHTS ================= -->
+    <section class="page" id="page-insights" hidden>
+      <header class="head"><h1>Insights</h1><p class="head__sub">What you made, how long it took and what it cost, added up from your own videos.</p></header>
+      <div class="seg seg--sm" id="ins-range" role="group" aria-label="Period">
+        <button type="button" class="seg__b" data-range="today" aria-pressed="false">Today</button>
+        <button type="button" class="seg__b" data-range="7" aria-pressed="false">7 days</button>
+        <button type="button" class="seg__b is-on" data-range="30" aria-pressed="true">30 days</button>
+        <button type="button" class="seg__b" data-range="all" aria-pressed="false">All time</button>
+      </div>
+      <div class="ins-lim" id="ins-limits" aria-live="polite" hidden></div>
+      <div id="ins-body" aria-live="polite"><p class="msg">Loading…</p></div>
+      <div class="hint hint--foot ins-notes">
+        <p>How to read these numbers:</p>
+        <ul>
+          <li>Credits (HeyGen, voice) and dollars (prompt AI, paid stock) are never added together.</li>
+          <li>HeyGen credits: what the avatar step used. A dash means the avatar step stopped halfway, so credits may have been used but are not known.</li>
+          <li>Voice credits: the price shown before the video started (the voice part writes no exact number). 0 means a free voice, such as your own recording; a dash means it was not known.</li>
+          <li>Prompt AI cost: the AI that writes the prompts.</li>
+          <li>Paid stock cost: only the AI that checks the stock clips. Paid web search is not counted yet.</li>
+          <li>Dollars for HeyGen use the price you set now, for every video, not the price at the time.</li>
+          <li>Money numbers count videos of any state, because a video that failed can still have cost something. Videos made, Minutes of video, Average time and Work per video minute count finished videos only.</li>
+          <li>Every number comes from what each video wrote in its own log. A part that is free shows 0.</li>
+          <li>"Files moved: record kept" on a video means its working folder was deleted by Move to folder; only its numbers are kept here.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= ACCOUNTS ================= -->
+    <section class="page" id="page-accounts" hidden>
+      <header class="head"><h1>Accounts</h1><p class="head__sub">Your own logins. Passwords are typed on HeyGen's and Google's own pages, never here.</p></header>
+      <section class="sec">
+        <h2 class="sec__title">HeyGen</h2>
+        <div id="hg-list"><p class="hint" id="hg-line">Checking…</p></div>
+        <div class="row-inline"><button type="button" class="btn btn--ghost" id="hg-add">Add account</button><button type="button" class="link" id="hg-close" hidden>Close window</button></div>
+        <p class="hint">Logins open in a normal Chrome window, so "Continue with Google" works. Add account logs in one more HeyGen account; Sign out takes an account off this computer (what it saved is put aside, not deleted).</p>
+      </section>
+      <section class="sec">
+        <h2 class="sec__title">Gmail accounts for images</h2>
+        <div class="row-inline"><label class="lab lab--inline">How many accounts to log in?<input class="field field--num" id="g-count" type="number" min="1" max="100" value="10"></label><button type="button" class="btn btn--main" id="g-start">Start</button></div>
+        <p class="hint">A login window opens for each account, one after another.</p>
+        <div id="g-live"></div>
+        <div class="row-inline" id="g-ctl" hidden><button type="button" class="btn btn--ghost" id="g-skip">Skip this one</button><button type="button" class="link" id="g-stop">Stop</button></div>
+        <div id="g-list"></div>
+        <p class="msg" id="g-msg" aria-live="polite"></p>
+        <p class="hint">All ready accounts make images at the same time, in the background. Each makes at most 1,000 a day, or fewer if Google stops it earlier; its remaining images go straight to the other accounts.</p>
+      </section>
+      <section class="sec">
+        <h2 class="sec__title">Envato Elements for stock data</h2>
+        <div id="env-list"><p class="hint">Checking…</p></div>
+        <div class="row-inline"><button type="button" class="btn btn--ghost" id="env-add">Add account</button><span class="msg" id="env-msg"></span></div>
+        <p class="hint">Sign in in the window that opens, then press "I'm signed in". Every signed-in account works at the same time (up to 10), each on its own clip, and the work keeps moving between them. An account that reaches its daily limit, is signed out by Envato or is refused hands over to the next one at once. Each account stops at 500 downloads a day, with about 15 s between two of its downloads. Clips: the 1080p file (never 4K), 16:9, at most 20 MB. Everything runs in the background, nothing on the screen. A human check (captcha) stops Envato for that video: it is never got around. Envato's terms do not allow automated downloads, so use it at your own risk.</p>
+      </section>
+      <section class="sec">
+        <h2 class="sec__title">ego lite for stock data searches</h2>
+        <div class="line hg-row"><span id="ego-line">Checking…</span><span class="line__act"><button type="button" class="btn btn--ghost" id="ego-open">Open ego lite</button><button type="button" class="link" id="ego-check">Check</button></span></div>
+        <p class="msg" id="ego-msg" aria-live="polite"></p>
+        <p class="hint">Optional. ego lite is a browser that you install and sign in to yourself. When it is ready, the YouTube and Dailymotion searches for stock data are read through it (New video, Stock data): a few searches at the same time, going round every ego lite profile in turn, in minimized windows (ego lite has no hidden mode). Profiles are ego lite's accounts: add, sign in or remove them inside ego lite itself. <span id="ego-note"></span> <a class="link" id="ego-get" href="https://lite.ego.app" target="_blank" rel="noopener">Get ego lite</a></p>
+      </section>
+    </section>
+
+    <!-- ================= ENVATO (inside Accounts, added below by app.js) ================= -->
+    <!-- ================= API KEYS ================= -->
+    <section class="page" id="page-keys" hidden>
+      <header class="head"><h1>API keys</h1><p class="head__sub">Your own keys, kept on this computer. A saved key is in its field as dots: press the eye to see it, change it and press Save, or empty the field and press Save to remove it.</p></header>
+      <div id="keys"></div>
+      <section class="sec">
+        <h2 class="sec__title">Proxies</h2>
+        <label class="lab">One per line<textarea class="field area area--sm" id="proxies" rows="3" placeholder="host:port:user:password" spellcheck="false"></textarea></label>
+        <div class="row-inline"><button type="button" class="btn btn--ghost" id="proxies-save">Save proxies</button><span class="msg" id="proxies-msg"></span></div>
+      </section>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section class="page" id="page-settings" hidden>
+      <header class="head"><h1>Settings</h1><p class="head__sub">How the tool runs on this computer.</p></header>
+      <section class="sec">
+        <h2 class="sec__title">How it runs</h2>
+        <label class="lab">Video quality<select class="field" id="quality"><option value="20">High</option><option value="24">Standard (smaller files)</option></select></label>
+        <div class="toggles">
+          <label class="tog"><input type="checkbox" id="hide-windows" checked><span class="tog__t">Hide browser windows while working (login windows always show)</span></label>
+          <label class="tog"><input type="checkbox" id="keep-old" checked><span class="tog__t">Keep old versions when something is made again</span></label>
+        </div>
+      </section>
+      <section class="sec">
+        <h2 class="sec__title">Sound</h2>
+        <div class="toggles">
+          <label class="tog"><input type="checkbox" id="sound-on" checked><span class="tog__t">Play a sound when a video is ready, fails or needs your OK</span></label>
+        </div>
+        <div class="row-inline"><button type="button" class="btn btn--ghost" id="sound-test">Play the sound</button><span class="hint">A bright chime when a video is ready, a lower one when it fails or waits for your OK. The tool plays it on this computer's speakers, so it rings on any screen and even with this page hidden. Turn the volume up to hear it.</span></div>
+        <p class="msg" id="sound-msg" aria-live="polite"></p>
+      </section>
+      <section class="sec">
+        <h2 class="sec__title">HeyGen price</h2>
+        <label class="lab">Price of one HeyGen credit (US dollars)<input class="field" id="heygen-credit-usd" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="For example 0.15"></label>
+        <p class="hint">Insights shows the money for the avatar step with this price. Work it out from your plan: the price per month divided by the credits per month, for example $30 and 200 credits a month is 0.15. Leave it empty to see credits only. It is kept on this computer.</p>
+      </section>
+      <section class="sec">
+        <h2 class="sec__title">Finished videos</h2>
+        <div class="line"><span id="out-line">Checking…</span><span class="line__act"><button type="button" class="btn btn--ghost" id="out-choose">Choose folder</button><button type="button" class="link" id="out-clear" hidden>Videos list only</button></span></div>
+        <div class="row-inline" id="out-path-row" hidden><input class="field" id="out-path" aria-label="Folder path" placeholder="Paste the full path of the folder for your videos" spellcheck="false" autocomplete="off"><button type="button" class="btn btn--ghost" id="out-path-go">Use this folder</button></div>
+        <p class="msg" id="out-msg" aria-live="polite"></p>
+        <p class="hint">Every finished video is in the Videos list. When you choose a folder, each new video is also saved there. A video that is already in the folder is never written over.</p>
+      </section>
+    </section>
+  </main>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

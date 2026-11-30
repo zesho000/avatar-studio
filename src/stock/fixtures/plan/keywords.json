@@ -1,0 +1,58 @@
+[
+ {
+  "i": 2,
+  "query": "amish farmhouse at night lantern",
+  "alt": [
+   "farmhouse at night",
+   "oil lantern light in the dark"
+  ]
+ },
+ {
+  "i": 4,
+  "query": "amish farm rainy morning",
+  "alt": [
+   "rainy farm field morning",
+   "rain on farmland"
+  ]
+ },
+ {
+  "i": 6,
+  "query": "old farmhouse bedroom window morning light",
+  "alt": [
+   "sunlight through bedroom window",
+   "old wooden house interior morning"
+  ]
+ },
+ {
+  "i": 8,
+  "query": "amish woman plain dress walking farm",
+  "alt": [
+   "woman in long dress walking countryside",
+   "woman walking on a farm"
+  ]
+ },
+ {
+  "i": 13,
+  "query": "amish clothesline plain dresses",
+  "alt": [
+   "laundry drying on clothesline",
+   "clothes drying on line outdoors"
+  ]
+ },
+ {
+  "i": 16,
+  "query": "amish girls walking country road",
+  "alt": [
+   "girls walking on country road",
+   "dirt road countryside walk"
+  ]
+ },
+ {
+  "i": 19,
+  "query": "amish farmer milking cows barn",
+  "alt": [
+   "farmer milking cow by hand",
+   "cows in old barn"
+  ]
+ }
+]
