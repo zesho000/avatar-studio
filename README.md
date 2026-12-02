@@ -1,6 +1,4 @@
-# Avatar Studio
-
-_(repo: `avatar-studio` — the `heygen-tool` codebase)_
+# heygen-tool (Avatar Studio)
 
 Open source (MIT, see `LICENSE`). It turns a script or a voiceover into a finished video:
 - the user's own HeyGen avatar talks;
@@ -8,7 +6,8 @@ Open source (MIT, see `LICENSE`). It turns a script or a voiceover into a finish
 
 Everything runs on the user's own computer, with the user's own accounts and keys. Nothing is spent without the user's yes.
 
-- **Start:** `node server.js`, then open http://127.0.0.1:4870
+- **Windows, just to try it:** double-click `start-windows.cmd` (see `WINDOWS-TEST.md`).
+- **Start (Mac/Linux):** `node server.js`, then open http://127.0.0.1:4870
 - **Step-by-step guide** (for users and for the tutorial): `docs/GUIDE.md`
 - **Plugging it into another tool:** `docs/INTEGRATE.md`
 - **Shared rules and the job folder:** `docs/CONTRACT.md`
